@@ -1,0 +1,247 @@
+/* Base Theme & Reset */
+:root {
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #07060a;
+  color: #e9e2d8;
+  font-family: system-ui, sans-serif;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Top HUD & Menus */
+#coins {
+  position: fixed;
+  z-index: 3;
+  left: 50%;
+  transform: translateX(-50%);
+  top: calc(6px + env(safe-area-inset-top, 0px));
+  color: #ffd257;
+  font-weight: 700;
+  background: #000a;
+  padding: 4px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+#ui {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  touch-action: pan-y;
+  top: 45%;
+  background: linear-gradient(#07060a99, #07060af4);
+  padding: 8px 10px 20px;
+  text-align: center;
+}
+
+#ui[hidden],
+#pad[hidden] {
+  display: none;
+}
+
+h1 {
+  margin: 4px;
+  font-size: 1.6rem;
+  color: #e8394a;
+  letter-spacing: 0.08em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: #1c1620;
+  border: 1px solid #6d3440;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin: 4px;
+  cursor: pointer;
+}
+
+button.on {
+  background: #7c1f2e;
+  border-color: #ff7785;
+}
+
+button:disabled {
+  opacity: 0.45;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.card {
+  width: min(280px, 100%);
+  text-align: left;
+}
+
+/* Map Preview Thumbnails */
+.map-thumb {
+  vertical-align: middle;
+  border: 2px solid #d9b56a;
+  border-radius: 8px;
+  margin-right: 8px;
+}
+
+/* Controls & Action Pad */
+#pad.desk:not([hidden]) {
+  position: fixed;
+  z-index: 2;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+}
+
+#pad.desk button {
+  position: static;
+  width: auto;
+  min-width: 120px;
+  height: 44px;
+  border-radius: 12px;
+  white-space: nowrap;
+  padding: 0 10px;
+}
+
+#pad.desk #run,
+#pad.desk #act {
+  display: none;
+}
+
+#pad button {
+  position: fixed;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  margin: 0;
+  padding: 2px;
+  font-size: 12px;
+  background: #0009;
+  touch-action: none;
+}
+
+/* Touch Button Positions */
+#act {
+  right: 14px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+}
+
+#run {
+  right: 96px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+}
+
+#a1 {
+  right: 14px;
+  bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+}
+
+#a2 {
+  right: 96px;
+  bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+}
+
+#a3 {
+  right: 178px;
+  bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Skill Check Button */
+#skill-hit {
+  position: fixed;
+  z-index: 4;
+  left: 50%;
+  top: 58%;
+  transform: translateX(-50%);
+  border: 2px solid #ffd257;
+  background: #000c;
+  font-weight: 700;
+}
+
+/* Testing Mode & Command Panel */
+#xbtn {
+  position: fixed;
+  z-index: 8;
+  right: 8px;
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: #d5101f;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  font-weight: 900;
+  font-size: 20px;
+}
+
+#cmd {
+  position: fixed;
+  z-index: 7;
+  right: 8px;
+  top: calc(60px + env(safe-area-inset-top, 0px));
+  width: min(290px, 78vw);
+  background: #120e18ee;
+  border: 1px solid #d9b56a;
+  border-radius: 12px;
+  font-size: 13px;
+}
+
+#cmd > button {
+  width: 100%;
+  margin: 0;
+  font-weight: 700;
+}
+
+#cmdb {
+  max-height: max(170px, calc(100vh - 300px));
+  overflow: auto;
+  touch-action: pan-y;
+  padding: 6px;
+}
+
+#cmd button {
+  padding: 6px 8px;
+  margin: 2px;
+  font-size: 12px;
+}
+
+#cmd h4 {
+  margin: 8px 2px 2px;
+  color: #ffd257;
+}
+```[cite: 5]
+
+### Notes on Hooking Up `style.css`
+To make sure your HTML/JS uses this external stylesheet cleanly without duplicate or conflicting inline styles[cite: 5]:
+1. **In `index.html`:** Replace the `<style>...</style>` block in your `<head>` with:
+   ```html
+   <link rel="stylesheet" href="style.css">
+   ```[cite: 5]
+2. **In your JS file:** 
+   * Remove the `document.createElement('style')` block in Update 2.05 (since `#xbtn` and `#cmd` are now in `style.css`)[cite: 5].
+   * Give the skill-check button `hit.id = 'skill-hit'` instead of `hit.style.cssText = ...`[cite: 5].
+   * Remove the `e.style.cssText = ...` lines for `#act`, `#run`, `#a1`, `#a2`, and `#a3` (their positions are now handled via ID selectors in `style.css`)[cite: 5].
+   * Replace the inline `style="..."` on the map preview `<img>` inside `card()` with `class="map-thumb"`[cite: 5].
+
+Would you like me to split out the `index.html` and `game.js` files as well so the whole project is modularized?

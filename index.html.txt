@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <title>Nightfall 3D</title>
+  <meta name="claude:search" content="A 3D asymmetrical horror game with five survivors against one killer, played solo with bots. Vote on a map, repair generators and escape, or hunt as the killer. Works on desktop and mobile.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <canvas id="c"></canvas>
+  <div id="coins"></div>
+  <div id="pad" hidden></div>
+  <div id="ui"></div>
+  <button id="hit" style="display:none"></button>
+  <button id="xbtn" aria-label="Exit Testing Mode" hidden>X</button>
+  <div id="cmd" hidden></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="data.js"></script>
+  <script src="models.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
